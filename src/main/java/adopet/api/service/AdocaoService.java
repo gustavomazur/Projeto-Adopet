@@ -47,7 +47,7 @@ public class AdocaoService {
         }
 
         //Pet com solicitação de adoção em andamento
-        Boolean petDoacaoAndamento = adocaoRepository.existsByIdPetIdAndStatus(dto.idPet(),StatusAdocao.AGUARDANDO_AVALIACAO);
+        Boolean petDoacaoAndamento = adocaoRepository.existsByPetIdAndStatus(dto.idPet(),StatusAdocao.AGUARDANDO_AVALIACAO);
         if (petDoacaoAndamento){
             throw new AdocaoException("Pet em adoção em andamento");
         }
