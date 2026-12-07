@@ -4,9 +4,7 @@ Projeto do curso da Alura que estou usando pra **revisar e treinar tratamento de
 
 ---
 
-## ✅ O que já revisei
-
-### 2. `try / catch`
+### Aula 02. `try / catch`
 
 Serve pra **capturar** uma exceção e decidir o que fazer com ela, em vez de deixar o programa (ou a requisição) quebrar.
 
@@ -62,7 +60,7 @@ Tratar exceções em uma API Spring Boot usando o Try-Catch;
 Capturar e tratar exceções em uma classe Controller, devolvendo um ResponseEntity;
 Utilizar o objeto de uma classe de Exceção para nos auxiliar na resposta da API.
 
-## Aula 03 aprendemos a:
+## Aula 03 
 
 - Ao explorar o tratamento de erros em Java e um passo fundamental para compreender como manter a estabilidade do código.
 - Além do uso do bloco try-catch, a aula destaca a importância de lançar exceções específicas, como IllegalStateException
@@ -75,12 +73,17 @@ Utilizar o objeto de uma classe de Exceção para nos auxiliar na resposta da AP
 - problemas podem ocorrer no mesmo trecho de código. Dominar essas formas de lançar e capturar exceções permite que a 
 - aplicação seja muito mais resiliente e fácil de manter.
 
-## Aula 04 aprendemos a:
+## Aula 04
 
 - Criar nossa própria classe de exceção por meio do uso de herança das classes RuntimeException ou Exception;
 - Lançar a exceção criada através das palavras reservadas throw new NomeDaClasseException;
 - Diferenciar tipos de exceções, as checked e as unchecked (checadas e não-checadas):
 - Checked são exceções que o compilador obriga uma forma de tratamento, como a IOException;
 - Unchecked são exceções que o compilador não obriga uma forma de tratamento, como a conhecida NullPointerException.
+
+
+## Aula 05 
+-Criar um Controller Advice para lidar com exceções em nossa API;
+-Capturar exceções de forma genérica na classe GlobalExceptionHandler, através da adição da anotação @ExceptionHandler(Exception.class) em um método.
 
 
