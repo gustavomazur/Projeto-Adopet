@@ -56,4 +56,28 @@ No `AdocaoService`, é usado `adocaoRepository.getReferenceById(id)`. Esse méto
 |Erro na API  | 500 |
 
 
+## Aula 02 aprendemos a:
+
+Tratar exceções em uma API Spring Boot usando o Try-Catch;
+Capturar e tratar exceções em uma classe Controller, devolvendo um ResponseEntity;
+Utilizar o objeto de uma classe de Exceção para nos auxiliar na resposta da API.
+
+## Aula 03 aprendemos a:
+
+- Usar o if, Trow new e pipe para pegar duas exceção diferente
+
+- você pode olhar no AdocaoController e no AdocaoService
+
+- Ao explorar o tratamento de erros em Java e um passo fundamental para compreender como manter a estabilidade do código.
+- Além do uso do bloco try-catch, a aula destaca a importância de lançar exceções específicas, como IllegalStateException
+- e UnsupportedOperationException. Essas ferramentas são essenciais para validar cenários de negócio, garantindo que a 
+- aplicação se comporte de maneira íntegra ao encontrar situações inesperadas ou estados inválidos.
+
+- Outro ponto importante da aula é a otimização desse tratamento através do recurso Multi-Catch. Com ele, é possível 
+- simplificar o código utilizando o operador pipe (|) para capturar múltiplas exceções em um único bloco catch. Isso 
+- torna a estruturação dos tratamentos mais limpa e eficiente, facilitando a organização quando diferentes tipos de 
+- problemas podem ocorrer no mesmo trecho de código. Dominar essas formas de lançar e capturar exceções permite que a 
+- aplicação seja muito mais resiliente e fácil de manter.
+- 
+
 
