@@ -9,6 +9,7 @@ import adopet.api.repository.AdocaoRepository;
 import adopet.api.repository.PetRepository;
 import adopet.api.repository.TutorRepository;
 import jakarta.persistence.EntityNotFoundException;
+import org.hibernate.sql.exec.ExecutionException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -38,6 +39,24 @@ public class AdocaoService {
     public void solicitar(SolicitacaoDeAdocaoDTO dto){
         Pet pet = petRepository.getReferenceById(dto.idPet());
         Tutor tutor = tutorRepository.getReferenceById(dto.idTutor());
+
+        //Pet já adotado
+        if (pet.getAdotado()){
+            throw new IllegalStateException("Pet já foi adotado");
+        }
+
+        //Pet com solicitação de adoção em andamento
+        Boolean petDoacaoAndamento = adocaoRepository.existsByIdPetIdAndStatus(dto.idPet(),StatusAdocao.AGUARDANDO_AVALIACAO);
+        if (petDoacaoAndamento){
+            throw new UnsupportedOperationException("Pet em adoção em andamento");
+        }
+
+        //Tutor com 2 adoção aprovadas.
+        Integer tutorAdocao = adocaoRepository.countByTutorIdAndStatus(dto.idTutor(),StatusAdocao.APROVADO);
+        if (tutorAdocao == 2){
+            throw new IllegalStateException("Tutor com maximo de doaçãoes");
+
+        }
 
         adocaoRepository.save(new Adocao(tutor,pet, dto.motivo()));
     }
