@@ -64,10 +64,6 @@ Utilizar o objeto de uma classe de Exceção para nos auxiliar na resposta da AP
 
 ## Aula 03 aprendemos a:
 
-- Usar o if, Trow new e pipe para pegar duas exceção diferente
-
-- você pode olhar no AdocaoController e no AdocaoService
-
 - Ao explorar o tratamento de erros em Java e um passo fundamental para compreender como manter a estabilidade do código.
 - Além do uso do bloco try-catch, a aula destaca a importância de lançar exceções específicas, como IllegalStateException
 - e UnsupportedOperationException. Essas ferramentas são essenciais para validar cenários de negócio, garantindo que a 
@@ -78,6 +74,13 @@ Utilizar o objeto de uma classe de Exceção para nos auxiliar na resposta da AP
 - torna a estruturação dos tratamentos mais limpa e eficiente, facilitando a organização quando diferentes tipos de 
 - problemas podem ocorrer no mesmo trecho de código. Dominar essas formas de lançar e capturar exceções permite que a 
 - aplicação seja muito mais resiliente e fácil de manter.
-- 
+
+## Aula 04 aprendemos a:
+
+- Criar nossa própria classe de exceção por meio do uso de herança das classes RuntimeException ou Exception;
+- Lançar a exceção criada através das palavras reservadas throw new NomeDaClasseException;
+- Diferenciar tipos de exceções, as checked e as unchecked (checadas e não-checadas):
+- Checked são exceções que o compilador obriga uma forma de tratamento, como a IOException;
+- Unchecked são exceções que o compilador não obriga uma forma de tratamento, como a conhecida NullPointerException.
 
 

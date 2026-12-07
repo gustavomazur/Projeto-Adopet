@@ -1,6 +1,7 @@
 package adopet.api.service;
 
 import adopet.api.dto.*;
+import adopet.api.exception.AdocaoException;
 import adopet.api.model.Adocao;
 import adopet.api.model.Pet;
 import adopet.api.model.StatusAdocao;
@@ -42,19 +43,19 @@ public class AdocaoService {
 
         //Pet já adotado
         if (pet.getAdotado()){
-            throw new IllegalStateException("Pet já foi adotado");
+            throw new AdocaoException("Pet já foi adotado");
         }
 
         //Pet com solicitação de adoção em andamento
         Boolean petDoacaoAndamento = adocaoRepository.existsByIdPetIdAndStatus(dto.idPet(),StatusAdocao.AGUARDANDO_AVALIACAO);
         if (petDoacaoAndamento){
-            throw new UnsupportedOperationException("Pet em adoção em andamento");
+            throw new AdocaoException("Pet em adoção em andamento");
         }
 
         //Tutor com 2 adoção aprovadas.
         Integer tutorAdocao = adocaoRepository.countByTutorIdAndStatus(dto.idTutor(),StatusAdocao.APROVADO);
         if (tutorAdocao == 2){
-            throw new IllegalStateException("Tutor com maximo de doaçãoes");
+            throw new AdocaoException("Tutor com maximo de doaçãoes");
 
         }
 
